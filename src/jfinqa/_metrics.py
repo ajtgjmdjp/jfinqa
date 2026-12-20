@@ -45,7 +45,7 @@ def normalize_answer(answer: str) -> str:
     Applies the following transformations:
     1. Strip whitespace
     2. Normalize unicode (NFKC: fullwidth → halfwidth)
-    3. Handle Japanese negative marker (△ / ▲)
+    3. Handle Japanese negative markers (△ / ▲) and Unicode minus (U+2212)
     4. Remove commas from numbers
     5. Strip currency/unit suffixes
     6. Normalize percentage representation
@@ -73,8 +73,8 @@ def normalize_answer(answer: str) -> str:
     # NFKC normalization: fullwidth → halfwidth digits/letters
     s = unicodedata.normalize("NFKC", s)
 
-    # Japanese negative markers → minus sign
-    s = re.sub(r"^[△▲]", "-", s)
+    # Japanese negative markers and Unicode minus → ASCII hyphen-minus
+    s = re.sub(r"^[△▲\u2212]", "-", s)
 
     # Remove commas in numbers (e.g., "1,234,567" → "1234567")
     s = re.sub(r"(?<=\d),(?=\d)", "", s)

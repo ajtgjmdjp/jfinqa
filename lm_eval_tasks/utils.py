@@ -78,7 +78,7 @@ def _normalize(text: str) -> str:
     """Normalize an answer for comparison."""
     s = text.strip()
     s = unicodedata.normalize("NFKC", s)
-    s = re.sub(r"^[△▲]", "-", s)
+    s = re.sub(r"^[△▲\u2212]", "-", s)
     s = re.sub(r"(?<=\d),(?=\d)", "", s)
     if s.endswith("しました"):
         s = s.removesuffix("しました")
